@@ -1,4 +1,7 @@
 po_number,vendor_name,vendor_email,item_description,expected_delivery,days_until_due,status
 PO-4012,Apex Solar Modules,ops@apexsolar-demo.example,550W Mono PERC Panels,2026-12-20,-3,Open
 PO-4019,Bharat Transformer Works,dispatch@bharatxf-demo.example,33kV Step-Up Transformer,2026-12-26,3,In Transit
-PO-4025,Kalinga Aluminium Spares,sales@kalinga-demo.example,Potline Busbar Clamps,2027-01-10,18,Confirmed
+PO-4025,Deccan Steel Fabricators,sales@deccansteel-demo.example,Galvanized Mounting Structures,2027-01-10,18,Open
+PO-4031,Kaveri Cable Industries,,DC Solar Cables 6sqmm (5000m),2026-12-21,-2,Open
+PO-4038,Narmada Switchgear Pvt Ltd,orders@narmadasw-demo.example,HT VCB Panel 33kV,2026-12-25,2,Partially Delivered
+PO-4044,Surya Inverter Systems,support@suryainv-demo.example,100kW String Inverters,2026-12-18,-5,Delivered

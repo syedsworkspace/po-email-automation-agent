@@ -1,18 +1,26 @@
-# Purchase Order Email Automation Agent (Prototype)
+# PO Email Automation Agent (Draft-Only Prototype)
 
-A domain-driven prototype for generating **draft-only** PO follow-up and delivery-reminder emails from overdue/upcoming purchase order schedules. Built as an independent procurement-AI reference project (synthetic data only; human approval required before sending).
+A lightweight, **human-in-the-loop** procurement prototype that reads an open Purchase Order (PO) tracker, flags orders that are overdue or due soon, and generates draft follow-up emails for buyer review.
 
-## What a Recruiter Sees
-- **Input:** Sample PO tracker CSV (`data/sample_pos.csv`) with delivery dates, status, and vendor contacts.
-- **Logic:** Filters overdue or soon-due POs and drafts tailored follow-up messages (runs offline in demo mode; optional Gemini API hook for polished phrasing).
-- **Output:** Console/Markdown draft queue ready for buyer review.
+> **Important:** All data in this repository is **synthetic demo data**. No emails are ever sent automatically—a buyer must review and approve every draft.
 
-## Quickstart
+## Status: v0.1 — Implemented vs. Planned
+
+**Implemented (Working Today)**
+- Offline, rule-based Python draft generator (`src/draft_po_reminders.py`)
+- Zero-dependency default mode (runs out of the box with no API keys)
+- Optional **Gemini API drafting mode** (auto-used only if `GEMINI_API_KEY` is set)
+- Edge-case handling for closed POs, partial deliveries, and missing vendor emails
+- Realistic synthetic PO dataset (`data/sample_pos.csv`)
+- Basic automated test suite (`tests/test_drafts.py`)
+- Companion no-code guide for Zapier & Gemini Gems (`docs/workflow-zapier-and-gems.md`)
+
+**Planned / Out of Scope for v0.1**
+- Live SAP ERP / Oracle / Google Sheets connector
+- Direct Gmail/Outlook draft creation via OAuth
+- Automated scheduling & audit logging database
+
+## How to Run (Zero API Keys Required)
+
 ```bash
-pip install -r requirements.txt
-python src/draft_po_reminders.py
-```
-
-## Scope & Data Disclaimer
-- Uses **synthetic/anonymized sample data**—no Vedanta Limited, Redelux Energy, or third-party confidential records.
-- Defaults to **drafting only** (no automated external email dispatch).
+python3 src/draft_po_reminders.py
